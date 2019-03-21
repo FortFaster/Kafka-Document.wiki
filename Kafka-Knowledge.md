@@ -9,7 +9,7 @@ Apache Kafka คือ distributed message queue อาจจะงงนะค�
 
 ## **ทำไมต้อง Apache Kafka?** ##
 
-![1_XAnaiGvlfQ-Lv38kO7JZWg.png](https://bitbucket.org/repo/4pjE9Gx/images/2393778740-1_XAnaiGvlfQ-Lv38kO7JZWg.png)
+![Kafka Context](https://github.com/FortFaster/Kafka-Document/blob/master/1_XAnaiGvlfQ-Lv38kO7JZWg.png?raw=true)
 
 Apache Kafka จึงถูกใช้เป็นตัวกลางในการเชื่อมต่อ เพื่อช่วยแยกการสื่อสารระหว่างระบบแต่ละตัว ไม่ว่าระบบอะไรต้องการข้อมูลจากไหน ก็มาเรียกใช้ใน Apache Kafka ตัวนี้ตัวเดียว
 
@@ -40,7 +40,7 @@ Apache Kafka จึงถูกใช้เป็นตัวกลางใน�
 1. Zookeeper
 
 
-![1_2aFC4ES6jB3skerX3orAzg.png](https://bitbucket.org/repo/4pjE9Gx/images/2823035536-1_2aFC4ES6jB3skerX3orAzg.png)
+![](https://github.com/FortFaster/Kafka-Document/blob/master/1_2aFC4ES6jB3skerX3orAzg.png?raw=true)
 
 
 ## **ขาเข้า** ##
@@ -71,7 +71,7 @@ Topics เป็นชุดของข้อมูล(หรือ Messages) �
 ลองดูการอธิบายข้างล่างเพื่อให้เห็นภาพที่ตรงกัน โดยเริ่มที่ partition แรก จะเรียกว่า partition 0
 
 
-![1_PEFrTy8pHhD9sYHEHuN5fA.jpeg](https://bitbucket.org/repo/4pjE9Gx/images/3753076236-1_PEFrTy8pHhD9sYHEHuN5fA.jpeg)
+![](https://github.com/FortFaster/Kafka-Document/blob/master/1_PEFrTy8pHhD9sYHEHuN5fA.jpeg?raw=true)
 
 
 เริ่มต้นที่ยังไม่มีค่าอะไร พอข้อมูลถูกเพิ่มมาครั้งแรก ตัว offset จะถูกนับเป็น 0 จากนั้น ถูกเพิ่มมาเรื่อยๆ ก็นับเพิ่มตามมาเรือยๆ ตามลำดับ
@@ -81,7 +81,7 @@ Topics เป็นชุดของข้อมูล(หรือ Messages) �
 ซึ่งถ้าเราเตรียมไว้หลาย patition ใน topic ของเรา ข้อมูลจะถูกกระจายไปอยู่ในแต่ละ paritition เอง
 
 
-![1_7EpqyC5F-rsvMaHfqZ1YtA.jpeg](https://bitbucket.org/repo/4pjE9Gx/images/1616688765-1_7EpqyC5F-rsvMaHfqZ1YtA.jpeg)
+![](https://github.com/FortFaster/Kafka-Document/blob/master/1_7EpqyC5F-rsvMaHfqZ1YtA.jpeg?raw=true)
 
 
 ตัวอย่างด้านบน สมมติว่าเรามี 3 partitions ใน 1 topic ซึ่งในแต่ละ partition จะมีข้อมูลที่ถูกกระจายมาแล้ว ในแต่ละ partition จะมีตัวนับ(offset)ซึ่งซ้ำกันได้ แต่จะไม่ใช่ข้อมูลชุดเดียวกันในแต่ละ partition เช่น เวลาอ้างถึง id 1 ใน partition 0 และ partition 1 จะเป็นข้อมูลคนละตัวกัน
@@ -109,8 +109,7 @@ Topics เป็นชุดของข้อมูล(หรือ Messages) �
 เพื่อเห็นภาพที่ตรงกัน อยากจะให้ดูตัวอย่างสักนิด
 
 
-![1_3_Cq92ej7w7Vo2puygP3Kw.jpeg](https://bitbucket.org/repo/4pjE9Gx/images/3050564941-1_3_Cq92ej7w7Vo2puygP3Kw.jpeg)
-
+![](https://github.com/FortFaster/Kafka-Document/blob/master/1_3_Cq92ej7w7Vo2puygP3Kw.jpeg?raw=true)
 
 จากตัวอย่าง จะเห็นภาพมากขึ้นว่ามันเก็บข้อมูลในระดับ partition ยังไง หากเราต้องการข้อมูลใน topic 1, partition1 เราไม่จำเป็นต้องต่อตัว broker 2 ก็ได้ เข้าที่ตัว broker 1 ก็จะสามารถเข้าถึงได้เหมือนกัน ตัว Kafka มันรู้เองว่าต้องไปเอาข้อมูลจาก broker ตัวไหน
 
@@ -118,7 +117,7 @@ Topics เป็นชุดของข้อมูล(หรือ Messages) �
 เราควรทำความเข้าใจค่านี้ด้วยครับ เป็นค่าที่บอกว่าในแต่ละ topic จะมีการทำสำเนา (replica) partition จากตัวหลัก(leader)ไปสำเนากี่ server หรือ broker (เรียกว่า in-sync replication คือถ้าข้อมูลเข้ามาตัวหลักก็ส่งไปทำสำเนาเพิ่มเลย) ซึ่งควรมีมากกว่า 1 ปกตินิยม 2–3 ครับ และ partition ตัวหลักก็มีได้ 1 ตัว ซึ่งคุณสมบัตินี้เอง เป็นตัวที่ทำให้ Apacha Kafka มีคุณสมบัติ Fault Tolerance (ความทนต่อความเสียหาย) ถ้ามี broker ตัวนึงเน่าไป มันยังสามารถไปอ่านและบันทึกข้อมูลต่อในตัวที่เป็น replica ได้ด้วย โดยการเปลี่ยนตัวสำเนาหรือ replica ให้เป็นตัวหลัก หรือ leader หรือบางคนเรียก master
 
 
-![1_uTYdtlEa4Ed8ZmhLRFG_hg.jpeg](https://bitbucket.org/repo/4pjE9Gx/images/2465454920-1_uTYdtlEa4Ed8ZmhLRFG_hg.jpeg)
+![](https://github.com/FortFaster/Kafka-Document/blob/master/1_uTYdtlEa4Ed8ZmhLRFG_hg.jpeg?raw=true)
 
 
 จากตัวอย่าง สีเหลืองคือ leader สีขาวคือ replica โดยมีตัวเลข replication factor เป็น 2
@@ -154,7 +153,7 @@ Producer นี่เป็นอะไรที่ไม่ค่อยซั�
 อยากเน้นเรื่องลำดับการอ่านอีกแล้วครับ ตัว consumer จะอ่านข้อมูลตามลำดับใน partition เดียวกัน แต่ถ้าต่าง partition มันจะอ่านแบบขนาน(parallel) เพราะฉะนั้น การออกแบบการเรียงลำดับตัว message key ตั้งแต่ฝั่ง consumer เลย จริงเป็นสิ่งที่สำคัญมาก ถ้าข้อมูลจำเป็นต้องถูกเรียกใช้ตามลำดับ ยกตัวอย่างนะครับ
 
 
-![1_85JPA2a5WHL5BVbsP7bIyA.jpeg](https://bitbucket.org/repo/4pjE9Gx/images/4154399628-1_85JPA2a5WHL5BVbsP7bIyA.jpeg)
+![](https://github.com/FortFaster/Kafka-Document/blob/master/1_85JPA2a5WHL5BVbsP7bIyA.jpeg?raw=true)
 
 
 ถ้าเรามี consumer มาอ่านเนี่ย ข้อมูลที่เราได้ จะไม่ได้เรียง a,b,c,d.. ตามลำดับแบบนี้นะครับ partition0 อาจจะถูกอ่านไวกว่าที่ partition1 ก็ได้ ข้อมูลที่ consume มา อาจจะเป็น b,d,a,c,d…. ก็เป็นไปได้ แต่อยากให้สังเกตอย่างเดียวครับ มันจะเรียงตามลำดับตามใน paritition เดียวกันแน่นอน a จะต้องมาก่อน c และ c จะมาก่อน e ในขณะเดียวกัน b จะมาก่อน d แน่นอน
@@ -163,7 +162,7 @@ Producer นี่เป็นอะไรที่ไม่ค่อยซั�
 ปัญหาคือ ถ้าหากระบบเรา produce ข้อมูลเข้ามามากๆ ในขณะเดียวกัน consumer ที่เรามีก็น้อยไม่เพียงพอ เราเพิ่ม consumer ได้เลย เพื่อให้มัน consume ได้เร็วขึ้น โดยมันจะ consume แบบขนานกันไป ซึ่งหนึ่ง ### ข้อบังคับของ consumer ใน group หนึ่ง ต้องมีจำนวน consumer ไม่เกินจำนวน partition ใน topic ที่ consumer นั้นสนใจ ถ้ามีเกินมา ตัวนั้นจะไม่ได้ทำอะไร ###
 
 
-![1_hAQEuDsSLp7cH429KP-psA.jpeg](https://bitbucket.org/repo/4pjE9Gx/images/2076394993-1_hAQEuDsSLp7cH429KP-psA.jpeg)
+![](https://github.com/FortFaster/Kafka-Document/blob/master/1_hAQEuDsSLp7cH429KP-psA.jpeg?raw=true)
 
 
 จากตัวอย่าง 
