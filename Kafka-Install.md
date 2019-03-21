@@ -259,7 +259,6 @@ change zookeeper.connect value to have such that it lists all zookeeper hosts wi
 #!command ubuntu
 zookeeper.connect=10.0.0.1:2181,10.0.0.2:2181,10.0.0.3:2181
 ```
-![Screenshot from 2019-03-18 11-26-19.png](https://bitbucket.org/repo/akEgkRM/images/2046567997-Screenshot%20from%202019-03-18%2011-26-19.png)
 
 Note: Although Zookeeper is not required on every node it’s a good practice
 
@@ -278,7 +277,6 @@ server.0=192.xxx.x.xxx:2181:2181
 server.1=192.xxx.x.xxx:2181:2181
 server.2=192.xxx.x.xxx:2181:2181
 ```
-![Screenshot from 2019-03-18 11-31-05.png](https://bitbucket.org/repo/akEgkRM/images/2213891075-Screenshot%20from%202019-03-18%2011-31-05.png)
 
 Restart zookeeper
 
